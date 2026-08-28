@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../views/**/*.blade.php';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+    --font-sans-fallback: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+html {
+    /* Increased base font size for enhanced readability and comfort */
+    font-size: 16px;
+}
+
+@media (min-width: 640px) {
+    html {
+        font-size: 16.5px;
+    }
+}
+
+@media (min-width: 1280px) {
+    html {
+        font-size: 17px;
+    }
+}
+
+/* Accessible Large Font Mode */
+html.font-size-large {
+    font-size: 18.5px;
+}
+
+@media (min-width: 1280px) {
+    html.font-size-large {
+        font-size: 19.5px;
+    }
+}
+
+html, body {
+    font-family: 'Plus Jakarta Sans', var(--font-sans-fallback);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'calt';
+    letter-spacing: -0.012em;
+    line-height: 1.55;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', var(--font-sans-fallback);
+    letter-spacing: -0.024em;
+    font-weight: 800;
+}
+
+/* Monospace & Tabular Numbers for Data & Statistics */
+code, kbd, samp, pre, .font-mono, td.font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+    font-feature-settings: 'tnum', 'zero';
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.015em;
+}
+
+/* Crisp Uppercase Micro-labels */
+.uppercase, .tracking-wider {
+    letter-spacing: 0.055em;
+    font-weight: 700;
+}
+
+/* Inputs & Form Controls Enhanced Touch & Sizing */
+input, select, textarea, button {
+    font-family: inherit;
+}
+
+/* Smooth selection colors */
+::selection {
+    background-color: #6366f1;
+    color: #ffffff;
+}
